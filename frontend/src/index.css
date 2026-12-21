@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Modern accessible post-interaction validation styling */
+  input:user-invalid,
+  select:user-invalid,
+  textarea:user-invalid {
+    border-color: #dc2626 !important;
+    background-color: #fef2f2 !important;
+  }
+
+  input:user-valid:not(:placeholder-shown),
+  textarea:user-valid:not(:placeholder-shown) {
+    border-color: #16a34a;
+  }
+}
+
+/* Native <dialog> backdrop styling with light-dismiss feel */
+dialog::backdrop {
+  background-color: rgba(11, 31, 58, 0.58);
+  backdrop-filter: blur(3px);
+}
+
+/* Responsive container-query table wrapper */
+.db-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.db-table-wrapper thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+@container (width < 640px) {
+  .db-responsive-table table,
+  .db-responsive-table thead,
+  .db-responsive-table tbody,
+  .db-responsive-table tr,
+  .db-responsive-table th,
+  .db-responsive-table td {
+    display: block;
+  }
+
+  .db-responsive-table thead {
+    display: none;
+  }
+
+  .db-responsive-table tr {
+    margin-block-end: 0.875rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    overflow: hidden;
+  }
+
+  .db-responsive-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: #0b1f3a;
+    margin-inline-end: 0.35rem;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-orange px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-orangeDark focus:outline-none focus:ring-2 focus:ring-brand-orange/40 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-navy {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-navy-800 focus:outline-none focus:ring-2 focus:ring-navy-900/30 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-navy-900 transition hover:border-navy-900 hover:bg-navy-50 focus:outline-none focus:ring-2 focus:ring-navy-900/15 disabled:opacity-60;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/15;
+  }
+}
+
+/* Scrollbar polish */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
