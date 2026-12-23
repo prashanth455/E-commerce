@@ -174,5 +174,12 @@ npm run dev
 
 ---
 
+## 👥 Team
+
+- [prashanth455](https://github.com/prashanth455)
+- [NitharsanaMuthukumarasamy](https://github.com/NitharsanaMuthukumarasamy)
+
+---
+
 ## ⚠️ Academic Disclaimer
 Payments are **simulated** for educational purposes. Do not enter real bank or card numbers.
